@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rory </title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* ---------------- GLOBAL ---------------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(-45deg, #ff4e8a, #ff2d55, #c400ff, #ff4e8a);
+  background-size: 400% 400%;
+  animation: gradientFlow 12s ease infinite;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Animated gradient */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 18px;
+  animation: floatUp 10s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0;
+  }
+  30% { opacity: 1; }
+  100% {
+    transform: translateY(-10vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* ---------------- HERO ---------------- */
+
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  text-shadow: 0 0 25px rgba(255,255,255,0.6);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 0 15px #fff; }
+  50% { text-shadow: 0 0 35px #fff, 0 0 60px #ff2d55; }
+}
+
+.hero p {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* ---------------- LOVE CARD ---------------- */
+
+.love-card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 30px;
+  margin: 40px 20px;
+  box-shadow: 0 0 40px rgba(255, 0, 100, 0.4);
+  text-align: center;
+  animation: fadeInUp 2s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.love-card h2 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+}
+
+.love-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ---------------- BUTTON ---------------- */
+
+.love-button {
+  margin-top: 25px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  background: linear-gradient(45deg, #ff2d55, #ff6ec7);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,0,100,0.6);
+  transition: all 0.4s ease;
+}
+
+.love-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px rgba(255,0,100,0.9);
+}
+
+/* ---------------- SECRET MESSAGE ---------------- */
+
+.secret {
+  display: none;
+  margin-top: 20px;
+  font-size: 1.1rem;
+  animation: fadeInUp 1s ease forwards;
+}
+
+/* ---------------- FOOTER ---------------- */
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<script>
+for (let i = 0; i < 25; i++) {
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "<3";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random() * 10) + "s";
+  document.body.appendChild(heart);
+}
+
+function revealLove() {
+  document.getElementById("secretMessage").style.display = "block";
+}
+</script>
+
+<div class="hero">
+  <h1>Happy Valentine's Day Rory <3</h1>
+  <p>You make the world softer, brighter, and a little more magical and chaotic obvi.</p>
+</div>
+
+<div class="love-card">
+  <h2>To My Favorite Human(i think ur human atleast)</h2>
+  <p>
+    Rory, you deserve a whole universe, scratch that twin you desseve a whole as multiverse series.
+    You’re the type of person that turns the shittiest day into a shitty day but this time with giggles and smiles.
+    This little website uhhh Just a tiny piece of how special you are to me and how much i heart you id say love but idk i heart you alot like alot alot.
+  </p>
+
+  <button class="love-button" onclick="revealLove()">Tap for a Secret wink wink</button>
+
+  <div class="secret" id="secretMessage">
+    You are cared for more than you know.  
+    And today? wel its just a little reminder of how much u mean to me and yea:3 thanks for not ghosting me and im sorry that im so young
+  </div>
+</div>
+
+<footer>
+Made with <3 just for Rory
+</footer>
+
+</body>
+</html>
